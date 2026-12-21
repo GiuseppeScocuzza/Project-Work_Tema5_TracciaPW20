@@ -21,4 +21,50 @@ Il sistema è organizzato in tre moduli principali con separazione delle respons
 
 ```bash
 pip install gradio pandas scikit-learn spacy faker huggingface_hub matplotlib numpy
-python -m spacy download it_core_news_sm
+python -m spacy download it_core_news_sm 
+```
+
+## Variabili d'ambiente (opzionale)
+Per abilitare il tentativo primario via LLM su Hugging Face Inference API:
+
+```bash
+# Linux / macOS
+export HF_TOKEN="il_tuo_token_hf"
+
+# Windows (PowerShell)
+\$env:HF_TOKEN="il_tuo_token_hf"
+```
+
+Se HF_TOKEN non è impostato, o in caso di errore/timeout/rate-limit/credito esaurito (es. HTTP 402), il sistema passa automaticamente al fallback locale Faker.
+
+## Avvio (Dashboard Gradio)
+
+```bash
+python app.py
+```
+
+Flusso operativo consigliato:
+
+Tab 1 — Generazione & Training: imposta il numero di recensioni (es. 50 o 500), genera il dataset, opzionalmente esporta il CSV e avvia il training per ottenere tabelle di valutazione, file .pkl e confusion matrix.
+
+Tab 2 — Analisi Istantanea: inserisci title e body per ottenere reparti previsti (con fallback "Generale" se nessuno supera la soglia), sentiment e confidenza.
+
+Tab 3 — Batch CSV: carica un CSV con colonne title e body, visualizza l'anteprima con predicted_department e predicted_sentiment e scarica il file risultante.
+
+
+###Training da CLI (offline)
+
+```bash
+python train_pipeline.py
+```
+
+
+## Nota: 
+Il progetto ha finalità dimostrativa e didattica; i risultati su dati sintetici non sostituiscono una validazione su recensioni reali.
+
+## Autore e contesto
+Autore: Giuseppe Scocuzza (Matricola: 0312401982)
+
+Corso: Informatica per le Aziende Digitali (L-31) — Università Telematica Pegaso
+
+Project Work: Tema 5 — Traccia PW 20 (Smistamento recensioni hotel e analisi sentimento con Machine Learning, caso studio Grand Hotel Belvedere)
